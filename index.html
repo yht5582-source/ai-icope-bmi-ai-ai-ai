@@ -1120,7 +1120,7 @@ function buildPrint() {
   var due = []; S.patients.forEach(function (p) { openTasks(p).forEach(function (k) { if (k.due && k.due <= to) due.push([p, k]); }); });
   due.sort(function (a, b) { return a[1].due < b[1].due ? -1 : 1; });
   var msgs = S.messages.filter(function (m) { return m.t && m.t.slice(0, 10) >= from; });
-  $('#printArea').innerHTML = '<h2>營養照護週報</h2><p>產生日期 ' + t + '；個案 ' + R.length + ' 位（營養不良 ' + R.filter(function (x) { return tierOfRow(x) === 'mal'; }).length + '、有風險 ' + R.filter(function (x) { return tierOfRow(x) === 'risk'; }).length + '）</p>' +
+  $('#printArea').innerHTML = '<h2>營養照護週報</h2><p class="paper-decision">7 天內到期與逾期任務 ' + due.length + ' 項；個案 ' + R.length + ' 位（營養不良 ' + R.filter(function (x) { return tierOfRow(x) === 'mal'; }).length + '、有風險 ' + R.filter(function (x) { return tierOfRow(x) === 'risk'; }).length + '）</p><p>產生日期 ' + t + '</p>' +
     '<h3>個案狀態</h3><table><thead><tr>' + ['代號', '個案', '場域', '最近評估', 'MNA-SF', 'GLIM', '分級', '未完成任務'].map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
     reportRows().map(function (r) { return '<tr>' + [r[0], r[1], r[4], r[5], r[12], r[13], r[14], r[17]].map(function (c) { return '<td>' + E(c === null || c === undefined ? '' : c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' +
     '<h3>7 天內到期與逾期任務</h3>' + (due.length ? '<table><thead><tr><th>期限</th><th>個案</th><th>類別</th><th>內容</th></tr></thead><tbody>' + due.map(function (x) { return '<tr><td>' + E(x[1].due) + (x[1].due < t ? '（逾期）' : '') + '</td><td>' + E(x[0].name) + '</td><td>' + E(x[1].type) + '</td><td>' + E(x[1].note) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p>無</p>') +
